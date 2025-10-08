@@ -1,0 +1,21 @@
+# Requirements for Healix AI Services
+# Body and Face Detection Service
+opencv-python==4.8.1.78
+mediapipe==0.10.7
+flask==2.3.3
+flask-cors==4.0.0
+numpy==1.24.3
+pillow==10.0.1
+
+# Emotion Detection Service  
+transformers==4.35.2
+torch==2.1.1
+huggingface-hub==0.17.3
+
+# Existing Backend Requirements
+fastapi==0.104.1
+uvicorn==0.24.0
+openai-whisper==20231117
+TTS==0.22.0
+librosa==0.10.1
+soundfile==0.12.1

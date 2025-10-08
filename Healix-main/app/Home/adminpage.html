@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physics Exam Paper</title>
+    <style>
+        body {
+            font-family: 'Noto Sans Kannada', Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #333;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .institution-name {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        .exam-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        .exam-details div {
+            padding: 5px 0;
+        }
+        .section {
+            margin: 25px 0;
+        }
+        .section-title {
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #34495e;
+        }
+        .question {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+        .options {
+            margin: 10px 0;
+            padding-left: 40px;
+        }
+        .marks {
+            float: right;
+            font-weight: bold;
+            color: #e74c3c;
+        }
+        .download-btn {
+            background-color: #3498db;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 20px auto;
+            display: block;
+            transition: background-color 0.3s;
+        }
+        .download-btn:hover {
+            background-color: #2980b9;
+        }
+        @media print {
+            body {
+                background-color: white;
+            }
+            .container {
+                box-shadow: none;
+                max-width: none;
+                margin: 0;
+                padding: 0;
+            }
+            .download-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="examContent">
+        <div class="header">
+            <div class="institution-name">ಎಂ. ಆರ್. ಎಂ.ಪ್ರೌಢ ಶಾಲೆ ಯಾದಗಿರಿ</div>
+            <div>(ಕ್ರಿಯಾ ಸಂಶೋಧನ ಪೂರ್ವ ಪರೀಕ್ಷೆ)</div>
+        </div>
+
+        <div class="exam-details">
+            <div><strong>ವಿಷಯ:</strong> ಭೌತ ವಿಜ್ಞಾನ</div>
+            <div><strong>ತರಗತಿ:</strong> 9</div>
+            <div><strong>ಘಟಕ:</strong> ಬಲ ಮತ್ತು ಚಲನೆಯ ನಿಯಮಗಳು</div>
+            <div><strong>ನೇದಿನಾಂಕ:</strong> _______</div>
+            <div><strong>ಸಮಯ:</strong> 40 ನಿಮಿಷ</div>
+            <div><strong>ಅಂಕಗಳು:</strong> 20</div>
+        </div>
+
+        <div><strong>ಶಾಲೆ:</strong> ಚಿರಂಜೀವಿ ಮೆತ್ಕಡೋಸ್ಟ್ ಕನ್ನಡ ಮಾಧ್ಯಮ ಪ್ರೌಢಶಾಲೆ ಯಾದಗಿರಿ.</div>
+
+        <div class="section">
+            <div class="section-title">I. ಈ ಕೆಳಗಿನ ಪ್ರಶ್ನೆಗಳಿಗೆ ಸೂಕ್ತ ಪದಗಳಿಂದ ಬಿಟ್ಟ ಸ್ಥಳ ತುಂಬಿರಿ. <span class="marks">1×5=5</span></div>
+            
+            <div style="display: flex; justify-content: space-between; margin: 20px 0;">
+                <div>
+                    <div>1. ದ್ರವ್ಯರಾಶಿ</div>
+                    <div>2. ಬಲ</div>
+                    <div>3. ವೇಗೋತ್ಕರ್ಷಣ</div>
+                    <div>4. ವೇಗ</div>
+                    <div>5. ಸಂವೇಗ</div>
+                </div>
+                <div>
+                    <div>a. Kgm/s</div>
+                    <div>b. Kg</div>
+                    <div>c. m/s</div>
+                    <div>d. m/s²</div>
+                    <div>e. N</div>
+                    <div>f. K</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">II. ಈ ಕೆಳಗಿನವುಗಳಲ್ಲಿ ಸರಿಯಾದ ಉತ್ತರವನ್ನು ಗುರುತಿಸಿ. <span class="marks">1×5=5</span></div>
+            
+            <div class="question">1. ವಸ್ತುಗಳ ಮೇಲೆ ಏನನ್ನು ಪ್ರಯೋಗಿಸಿದಾಗ ಅವುಗಳು ಚಲಿಸುತ್ತವೆ.</div>
+            <div class="options">
+                a. ರಾಶಿ &nbsp;&nbsp;&nbsp; b. ತೂಕ &nbsp;&nbsp;&nbsp; c. ಬಲ &nbsp;&nbsp;&nbsp; d. ವೇಗ
+            </div>
+
+            <div class="question">2. ಚಲನೆಯ ನಿಯಮಗಳನ್ನು ಇವರು ಕಂಡುಹಿಡಿದರು.</div>
+            <div class="options">
+                a. ನ್ಯೂಟನ್ &nbsp;&nbsp;&nbsp; b. ಗಲಿಲಿಯೋ &nbsp;&nbsp;&nbsp; c. ಸಿವಿ ರಾಮನ್ &nbsp;&nbsp;&nbsp; d. ಥಾಮಸ್ಟ ಅಲ್ವಾ ಎಡಿಸನ್
+            </div>
+
+            <div class="question">3. ಚಲನೆಯ ಮೊದಲನೇ ನಿಯಮವನ್ನು ಏನೆಂದು ಕರೆಯುತ್ತಾರೆ.</div>
+            <div class="options">
+                a. ವೇಗೋತ್ಕರ್ಷಣ &nbsp;&nbsp;&nbsp; b. ಜಡತ್ವ &nbsp;&nbsp;&nbsp; c. ಪ್ರತಿಕ್ರಿಯೆ &nbsp;&nbsp;&nbsp; d. ಸಂವೇಗ
+            </div>
+
+            <div class="question">4. ಬಲಗಳಲ್ಲಿ ಎಷ್ಟು ವಿಧಗಳಿವೆ.</div>
+            <div class="options">
+                a. 2 &nbsp;&nbsp;&nbsp; b. 4 &nbsp;&nbsp;&nbsp; c. 3 &nbsp;&nbsp;&nbsp; d. 7
+            </div>
+
+            <div class="question">5. ಆರಂಭಿಕ ವೇಗವನ್ನು ಯಾವ ಸಂಕೇತದಿಂದ ಸೂಚಿಸುತ್ತೇವೆ</div>
+            <div class="options">
+                a. v &nbsp;&nbsp;&nbsp; b. u &nbsp;&nbsp;&nbsp; c. a &nbsp;&nbsp;&nbsp; d. m
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">III. ಈ ಕೆಳಗಿನ ಪ್ರಶ್ನೆಗಳಿಗೆ ಹೊಂದಿಸಿ ಬರೆಯಿರಿ. <span class="marks">1×5=5</span></div>
+            
+            <div class="question">1. ದ್ರವ್ಯರಾಶಿ ಮತ್ತು ವೇಗಗಳ ಗುಣಲಬ್ಧವನ್ನು ____ ಎನ್ನುವರು.</div>
+            <div class="question">2. P=_________ ಆಗಿದೆ.</div>
+            <div class="question">3. ದ್ರವ್ಯರಾಶಿಯನ್ನು __________ ಸಂಕೇತದಿಂದ ಸೂಚಿಸುತ್ತೇವೆ.</div>
+            <div class="question">4. F=________________ ಆಗಿದೆ.</div>
+            <div class="question">5. ಬಲದ ಏಕಮಾನವನ್ನು ______________ ಸಂಕೇತದಿಂದ ಸೂಚಿಸುತ್ತೇವೆ.</div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">IV. ಈ ಕೆಳಗಿನ ಪ್ರಶ್ನೆಗಳಿಗೆ ಸರಿ ತಪ್ಪುಗಳನ್ನು ಗುರುತಿಸಿ. <span class="marks">1×5=5</span></div>
+            
+            <div class="question">1. ಬಲವನ್ನು ಉಪಯೋಗಿಸಿದಾಗ ವಸ್ತುವಿನ ಚಲನೆಯ ದಿಕ್ಕು ಬದಲಾಗುವುದಿಲ್ಲ.</div>
+            <div class="question">2. ಪ್ರತಿಯೊಂದು ಕ್ರಿಯೆಗೂ ಸಮಾನವಾದ ಮತ್ತು ವಿರುದ್ಧವಾದ ಪ್ರತಿಕ್ರಿಯೆ ಇರುತ್ತದೆ.</div>
+            <div class="question">3. ವಸ್ತುವಿನ ವೇಗವು ಜಡತ್ವದ ಅಳತೆಯಾಗಿದೆ.</div>
+            <div class="question">4. ವಸ್ತುವಿನ ಚಲನೆಯನ್ನು ನಿಯಂತ್ರಿಸುವ ಮೂರು ಮೂಲ ನಿಯಮಗಳನ್ನು ನ್ಯೂಟನ್ ಚಲನೆಯ ನಿಯಮಗಳು ಎನ್ನುವರು.</div>
+            <div class="question">5. ಟೇಬಲ್ ತಳ್ಳುವುದು ಇದು ಬಲಕ್ಕೆ ಉದಾಹರಣೆಯಾಗಿದೆ.</div>
+        </div>
+    </div>
+
+    <button class="download-btn" onclick="downloadPDF()">Download PDF</button>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <script>
+        async function downloadPDF() {
+            const { jsPDF } = window.jspdf;
+            const element = document.getElementById('examContent');
+            
+            try {
+                // Show loading message
+                const btn = document.querySelector('.download-btn');
+                const originalText = btn.textContent;
+                btn.textContent = 'Generating PDF...';
+                btn.disabled = true;
+                
+                // Create canvas from the content
+                const canvas = await html2canvas(element, {
+                    scale: 2,
+                    useCORS: true,
+                    allowTaint: true,
+                    backgroundColor: '#ffffff',
+                    width: element.offsetWidth,
+                    height: element.offsetHeight
+                });
+                
+                const imgData = canvas.toDataURL('image/png');
+                const pdf = new jsPDF('p', 'mm', 'a4');
+                
+                // Calculate dimensions to fit A4
+                const pdfWidth = pdf.internal.pageSize.getWidth();
+                const pdfHeight = pdf.internal.pageSize.getHeight();
+                const imgWidth = canvas.width;
+                const imgHeight = canvas.height;
+                
+                const ratio = Math.min(pdfWidth / imgWidth, pdfHeight / imgHeight);
+                const imgX = (pdfWidth - imgWidth * ratio) / 2;
+                const imgY = 0;
+                
+                pdf.addImage(imgData, 'PNG', imgX, imgY, imgWidth * ratio, imgHeight * ratio);
+                
+                // Save the PDF
+                pdf.save('Physics_Exam_Paper_2_Kannada.pdf');
+                
+                // Restore button
+                btn.textContent = originalText;
+                btn.disabled = false;
+                
+            } catch (error) {
+                console.error('Error generating PDF:', error);
+                alert('Error generating PDF. Please try again.');
+                
+                // Restore button
+                const btn = document.querySelector('.download-btn');
+                btn.textContent = 'Download PDF';
+                btn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>

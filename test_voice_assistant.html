@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healix Voice Assistant Test</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        button {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 150px;
+        }
+        .start-btn {
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            color: white;
+        }
+        .stop-btn {
+            background: linear-gradient(45deg, #f44336, #da190b);
+            color: white;
+        }
+        .test-btn {
+            background: linear-gradient(45deg, #2196F3, #0b7dda);
+            color: white;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        select {
+            padding: 10px 15px;
+            border-radius: 25px;
+            border: none;
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+        }
+        .status {
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        .status.listening {
+            background: rgba(76, 175, 80, 0.3);
+            border: 2px solid #4CAF50;
+        }
+        .status.processing {
+            background: rgba(255, 193, 7, 0.3);
+            border: 2px solid #FFC107;
+        }
+        .status.ready {
+            background: rgba(33, 150, 243, 0.3);
+            border: 2px solid #2196F3;
+        }
+        .status.error {
+            background: rgba(244, 67, 54, 0.3);
+            border: 2px solid #f44336;
+        }
+        .messages {
+            max-height: 400px;
+            overflow-y: auto;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .message {
+            margin-bottom: 15px;
+            padding: 10px 15px;
+            border-radius: 10px;
+            animation: fadeIn 0.5s ease-in;
+        }
+        .message.user {
+            background: rgba(33, 150, 243, 0.3);
+            margin-left: 20px;
+        }
+        .message.assistant {
+            background: rgba(76, 175, 80, 0.3);
+            margin-right: 20px;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .feature {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .emoji {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎤 Healix Voice Assistant Test</h1>
+        
+        <div class="controls">
+            <select id="languageSelect">
+                <option value="en">English</option>
+                <option value="hi">Hindi (हिंदी)</option>
+                <option value="te">Telugu (తెలుగు)</option>
+                <option value="ta">Tamil (தமிழ்)</option>
+                <option value="kn">Kannada (ಕನ್ನಡ)</option>
+                <option value="ml">Malayalam (മലയാളം)</option>
+                <option value="mr">Marathi (मराठी)</option>
+                <option value="bn">Bengali (বাংলা)</option>
+                <option value="gu">Gujarati (ગુજરાતી)</option>
+                <option value="pa">Punjabi (ਪੰਜਾਬੀ)</option>
+            </select>
+            <button id="startBtn" class="start-btn">🎤 Start Listening</button>
+            <button id="stopBtn" class="stop-btn" disabled>🛑 Stop Listening</button>
+            <button id="testBtn" class="test-btn">🧪 Test TTS</button>
+        </div>
+
+        <div id="status" class="status ready">Ready to listen</div>
+
+        <div class="features">
+            <div class="feature">
+                <div class="emoji">🗣️</div>
+                <h3>Multi-Language Speech Recognition</h3>
+                <p>Supports 10+ languages including Indian languages</p>
+            </div>
+            <div class="feature">
+                <div class="emoji">🧠</div>
+                <h3>AI Mental Health Support</h3>
+                <p>Advanced responses for anxiety, depression, stress</p>
+            </div>
+            <div class="feature">
+                <div class="emoji">🔊</div>
+                <h3>Text-to-Speech</h3>
+                <p>Natural voice responses in your language</p>
+            </div>
+            <div class="feature">
+                <div class="emoji">💬</div>
+                <h3>Intelligent Conversations</h3>
+                <p>Context-aware, non-repetitive responses</p>
+            </div>
+        </div>
+
+        <div id="messages" class="messages"></div>
+    </div>
+
+    <script>
+        class VoiceAssistantTest {
+            constructor() {
+                this.isListening = false;
+                this.recognition = null;
+                this.currentLanguage = 'en';
+                this.messages = [];
+                
+                this.initializeElements();
+                this.checkBrowserSupport();
+                this.setupEventListeners();
+            }
+
+            initializeElements() {
+                this.startBtn = document.getElementById('startBtn');
+                this.stopBtn = document.getElementById('stopBtn');
+                this.testBtn = document.getElementById('testBtn');
+                this.languageSelect = document.getElementById('languageSelect');
+                this.status = document.getElementById('status');
+                this.messagesContainer = document.getElementById('messages');
+            }
+
+            checkBrowserSupport() {
+                const hasRecognition = 'webkitSpeechRecognition' in window || 'SpeechRecognition' in window;
+                const hasSynthesis = 'speechSynthesis' in window;
+                
+                if (!hasRecognition || !hasSynthesis) {
+                    this.updateStatus('Browser not fully supported', 'error');
+                    this.startBtn.disabled = true;
+                    return false;
+                }
+                
+                // Load voices
+                if (hasSynthesis) {
+                    speechSynthesis.onvoiceschanged = () => {
+                        const voices = speechSynthesis.getVoices();
+                        console.log('Available voices:', voices.map(v => `${v.name} (${v.lang})`));
+                    };
+                }
+                
+                return true;
+            }
+
+            setupEventListeners() {
+                this.startBtn.addEventListener('click', () => this.startListening());
+                this.stopBtn.addEventListener('click', () => this.stopListening());
+                this.testBtn.addEventListener('click', () => this.testTTS());
+                this.languageSelect.addEventListener('change', (e) => {
+                    this.currentLanguage = e.target.value;
+                    console.log('Language changed to:', this.currentLanguage);
+                });
+            }
+
+            startListening() {
+                if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+                    this.updateStatus('Speech recognition not supported', 'error');
+                    return;
+                }
+
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                this.recognition = new SpeechRecognition();
+                
+                // Language mapping
+                const langMap = {
+                    'en': 'en-US',
+                    'hi': 'hi-IN',
+                    'te': 'te-IN',
+                    'ta': 'ta-IN',
+                    'kn': 'kn-IN',
+                    'ml': 'ml-IN',
+                    'mr': 'mr-IN',
+                    'bn': 'bn-IN',
+                    'gu': 'gu-IN',
+                    'pa': 'pa-IN'
+                };
+
+                this.recognition.continuous = false;
+                this.recognition.interimResults = false;
+                this.recognition.maxAlternatives = 3;
+                this.recognition.lang = langMap[this.currentLanguage] || this.currentLanguage;
+
+                this.recognition.onstart = () => {
+                    this.isListening = true;
+                    this.updateStatus(`Listening in ${this.languageSelect.options[this.languageSelect.selectedIndex].text}...`, 'listening');
+                    this.startBtn.disabled = true;
+                    this.stopBtn.disabled = false;
+                };
+
+                this.recognition.onresult = (event) => {
+                    const transcript = event.results[0][0].transcript;
+                    const confidence = event.results[0][0].confidence || 0.8;
+                    
+                    this.addMessage('user', transcript, this.currentLanguage);
+                    this.updateStatus('Processing...', 'processing');
+                    
+                    // Simulate AI response
+                    setTimeout(() => {
+                        this.generateAIResponse(transcript);
+                    }, 1000);
+                };
+
+                this.recognition.onerror = (event) => {
+                    this.updateStatus(`Speech recognition error: ${event.error}`, 'error');
+                    this.resetButtons();
+                };
+
+                this.recognition.onend = () => {
+                    this.isListening = false;
+                    this.resetButtons();
+                };
+
+                this.recognition.start();
+            }
+
+            stopListening() {
+                if (this.recognition && this.isListening) {
+                    this.recognition.stop();
+                }
+                this.resetButtons();
+                this.updateStatus('Ready to listen', 'ready');
+            }
+
+            async generateAIResponse(userInput) {
+                // Simulate different types of responses based on input
+                const responses = {
+                    anxiety: [
+                        "I understand you're feeling anxious. Let's try a breathing exercise together. Take a deep breath in for 4 counts, hold for 4, and exhale for 6.",
+                        "Anxiety can feel overwhelming, but you're not alone. Try the 5-4-3-2-1 grounding technique: name 5 things you see, 4 you touch, 3 you hear, 2 you smell, and 1 you taste."
+                    ],
+                    stress: [
+                        "Stress is your body's natural response to challenges. Let's work on some immediate relief techniques. Try progressive muscle relaxation starting from your toes.",
+                        "I hear that you're feeling stressed. Remember, it's okay to take breaks. Even 5 minutes of mindfulness can help reset your nervous system."
+                    ],
+                    depression: [
+                        "Thank you for sharing these feelings with me. Depression can make everything feel heavy, but please know that you're not alone and these feelings can improve.",
+                        "I want you to know that reaching out shows real strength. Depression affects how we think and feel, but it is treatable and you can feel better."
+                    ],
+                    general: [
+                        "I'm here to support you on your mental health journey. How are you feeling today?",
+                        "Thank you for trusting me with your thoughts. I'm here to listen and provide support. What would be most helpful right now?",
+                        "I appreciate you reaching out. Mental health is just as important as physical health, and you deserve all the support in the world."
+                    ]
+                };
+
+                let responseType = 'general';
+                const lowerInput = userInput.toLowerCase();
+                
+                if (lowerInput.includes('anxious') || lowerInput.includes('anxiety') || lowerInput.includes('worried')) {
+                    responseType = 'anxiety';
+                } else if (lowerInput.includes('stress') || lowerInput.includes('overwhelmed')) {
+                    responseType = 'stress';
+                } else if (lowerInput.includes('sad') || lowerInput.includes('depressed') || lowerInput.includes('down')) {
+                    responseType = 'depression';
+                }
+
+                const responseArray = responses[responseType];
+                const response = responseArray[Math.floor(Math.random() * responseArray.length)];
+                
+                this.addMessage('assistant', response, this.currentLanguage);
+                this.updateStatus('Ready to listen', 'ready');
+                
+                // Speak the response
+                this.speakText(response);
+            }
+
+            speakText(text) {
+                if (!('speechSynthesis' in window)) {
+                    console.warn('Speech synthesis not supported');
+                    return;
+                }
+
+                const utterance = new SpeechSynthesisUtterance(text);
+                
+                const langMap = {
+                    'en': ['en-US', 'en-GB', 'en'],
+                    'hi': ['hi-IN', 'hi'],
+                    'te': ['te-IN', 'te'],
+                    'ta': ['ta-IN', 'ta'],
+                    'kn': ['kn-IN', 'kn'],
+                    'ml': ['ml-IN', 'ml'],
+                    'mr': ['mr-IN', 'mr'],
+                    'bn': ['bn-IN', 'bn'],
+                    'gu': ['gu-IN', 'gu'],
+                    'pa': ['pa-IN', 'pa']
+                };
+
+                const possibleLangs = langMap[this.currentLanguage] || [this.currentLanguage];
+                utterance.lang = possibleLangs[0];
+                utterance.rate = 0.85;
+                utterance.pitch = 1.0;
+                utterance.volume = 1.0;
+
+                // Find best voice
+                const voices = speechSynthesis.getVoices();
+                let selectedVoice = null;
+                
+                for (const lang of possibleLangs) {
+                    selectedVoice = voices.find(v => v.lang === lang);
+                    if (selectedVoice) break;
+                }
+                
+                if (!selectedVoice) {
+                    for (const lang of possibleLangs) {
+                        selectedVoice = voices.find(v => v.lang.startsWith(lang.split('-')[0]));
+                        if (selectedVoice) break;
+                    }
+                }
+                
+                if (selectedVoice) {
+                    utterance.voice = selectedVoice;
+                    console.log(`Using voice: ${selectedVoice.name} (${selectedVoice.lang})`);
+                }
+
+                speechSynthesis.cancel();
+                speechSynthesis.speak(utterance);
+            }
+
+            testTTS() {
+                const testMessages = {
+                    'en': 'Hello! I am Healix, your AI mental health companion. How are you feeling today?',
+                    'hi': 'नमस्ते! मैं हीलिक्स हूं, आपका AI मानसिक स्वास्थ्य साथी। आज आप कैसा महसूस कर रहे हैं?',
+                    'te': 'హలో! నేను హీలిక్స్, మీ AI మానసిక ఆరోగ్య సహచరుడు. ఈరోజు మీరు ఎలా అనుభవిస్తున్నారు?',
+                    'ta': 'வணக்கம்! நான் ஹீலிக்ஸ், உங்கள் AI மனநல துணை. இன்று நீங்கள் எப்படி உணர்கிறீர்கள்?',
+                    'kn': 'ನಮಸ್ಕಾರ! ನಾನು ಹೀಲಿಕ್ಸ್, ನಿಮ್ಮ AI ಮಾನಸಿಕ ಆರೋಗ್ಯ ಸಹಚರ. ಇಂದು ನೀವು ಹೇಗೆ ಅನುಭವಿಸುತ್ತಿದ್ದೀರಿ?'
+                };
+
+                const message = testMessages[this.currentLanguage] || testMessages['en'];
+                this.addMessage('assistant', `[TTS Test] ${message}`, this.currentLanguage);
+                this.speakText(message);
+            }
+
+            addMessage(role, text, language) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${role}`;
+                
+                const timestamp = new Date().toLocaleTimeString();
+                const languageName = this.languageSelect.options[this.languageSelect.selectedIndex].text;
+                
+                messageDiv.innerHTML = `
+                    <strong>${role === 'user' ? 'You' : 'Healix'}:</strong> ${text}
+                    <br><small>${languageName} • ${timestamp}</small>
+                `;
+                
+                this.messagesContainer.appendChild(messageDiv);
+                this.messagesContainer.scrollTop = this.messagesContainer.scrollHeight;
+            }
+
+            updateStatus(message, type) {
+                this.status.textContent = message;
+                this.status.className = `status ${type}`;
+            }
+
+            resetButtons() {
+                this.startBtn.disabled = false;
+                this.stopBtn.disabled = true;
+                this.isListening = false;
+            }
+        }
+
+        // Initialize the voice assistant test when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            new VoiceAssistantTest();
+        });
+    </script>
+</body>
+</html>
